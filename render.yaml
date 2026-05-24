@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: line-telegram-webhook
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: LINE_CHANNEL_SECRET
+        sync: false
+      - key: LINE_CHANNEL_ACCESS_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID_CHILDCARE
+        sync: false
+      - key: TELEGRAM_CHAT_ID_LACTATION
+        sync: false
+      - key: TELEGRAM_CHAT_ID_POSTPARTUM_REHAB
+        sync: false
+      - key: TELEGRAM_CHAT_ID_24H_PROTECTION
+        sync: false
+      - key: TELEGRAM_CHAT_ID_URGENT
+        sync: false
+      - key: TELEGRAM_CHAT_ID_GENERAL
+        sync: false
