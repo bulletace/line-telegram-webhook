@@ -29,6 +29,8 @@ Category groups receive extra copies:
 
 If a category chat id is the same as the supervisor chat id, the service sends only one Telegram message to avoid duplicates.
 
+For backward compatibility, if `TELEGRAM_CHAT_ID_SUPERVISOR` or `TELEGRAM_CHAT_ID_OTHER` is not set, the app can temporarily fall back to the old `TELEGRAM_CHAT_ID_GENERAL` or `TELEGRAM_CHAT_ID_URGENT` values.
+
 ## Environment Variables
 
 Create `.env` from `.env.example`:
@@ -131,4 +133,3 @@ Start Command: npm start
 ```text
 https://your-render-service.onrender.com/line/webhook
 ```
-
