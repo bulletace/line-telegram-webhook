@@ -3,12 +3,12 @@ require("dotenv").config();
 const requiredEnv = [
   "LINE_CHANNEL_SECRET",
   "TELEGRAM_BOT_TOKEN",
+  "TELEGRAM_CHAT_ID_SUPERVISOR",
   "TELEGRAM_CHAT_ID_CHILDCARE",
   "TELEGRAM_CHAT_ID_LACTATION",
   "TELEGRAM_CHAT_ID_POSTPARTUM_REHAB",
   "TELEGRAM_CHAT_ID_24H_PROTECTION",
-  "TELEGRAM_CHAT_ID_URGENT",
-  "TELEGRAM_CHAT_ID_GENERAL"
+  "TELEGRAM_CHAT_ID_OTHER"
 ];
 
 function getMissingEnv() {
@@ -16,12 +16,12 @@ function getMissingEnv() {
 }
 
 const telegramChatIds = {
+  supervisor: process.env.TELEGRAM_CHAT_ID_SUPERVISOR,
   childcare: process.env.TELEGRAM_CHAT_ID_CHILDCARE,
   lactation: process.env.TELEGRAM_CHAT_ID_LACTATION,
   postpartum_rehab: process.env.TELEGRAM_CHAT_ID_POSTPARTUM_REHAB,
   "24h protection": process.env.TELEGRAM_CHAT_ID_24H_PROTECTION,
-  urgent: process.env.TELEGRAM_CHAT_ID_URGENT,
-  general: process.env.TELEGRAM_CHAT_ID_GENERAL
+  other: process.env.TELEGRAM_CHAT_ID_OTHER
 };
 
 module.exports = {

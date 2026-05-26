@@ -12,6 +12,20 @@ const { buildTelegramMessage, sendTelegramMessage } = require("./telegram");
 
 const app = express();
 
+function getNotificationChatIds(category) {
+  const supervisorChatId = telegramChatIds.supervisor;
+  const categoryChatId = ["urgent", "general"].includes(category)
+    ? telegramChatIds.other
+    : telegramChatIds[category];
+  const chatIds = [supervisorChatId];
+
+  if (categoryChatId && categoryChatId !== supervisorChatId) {
+    chatIds.push(categoryChatId);
+  }
+
+  return [...new Set(chatIds.filter(Boolean))];
+}
+
 app.use(
   express.json({
     verify: (req, res, buf) => {
@@ -50,7 +64,7 @@ app.post("/line/webhook", async (req, res) => {
 
         const text = event.message.text;
         const category = classifyMessage(text);
-        const chatId = telegramChatIds[category] || telegramChatIds.general;
+        const chatIds = getNotificationChatIds(category);
         const userId = getLineUserId(event);
         const receivedAt = new Date().toISOString();
         const message = buildTelegramMessage({
@@ -60,11 +74,15 @@ app.post("/line/webhook", async (req, res) => {
           receivedAt
         });
 
-        await sendTelegramMessage({
-          botToken: telegramBotToken,
-          chatId,
-          message
-        });
+        await Promise.all(
+          chatIds.map((chatId) =>
+            sendTelegramMessage({
+              botToken: telegramBotToken,
+              chatId,
+              message
+            })
+          )
+        );
       })
     );
 
