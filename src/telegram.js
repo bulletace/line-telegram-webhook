@@ -7,11 +7,12 @@ function escapeHtml(value) {
     .replace(/>/g, "&gt;");
 }
 
-function buildTelegramMessage({ category, userId, text, receivedAt }) {
+function buildTelegramMessage({ category, userId, userDisplayName, text, receivedAt }) {
   return [
     "<b>LINE Webhook 通知</b>",
     "",
     `<b>分類：</b>${escapeHtml(category)}`,
+    `<b>LINE 使用者名稱：</b>${escapeHtml(userDisplayName || "無法取得")}`,
     `<b>LINE 使用者 ID：</b>${escapeHtml(userId)}`,
     `<b>原始訊息：</b>${escapeHtml(text)}`,
     `<b>收到時間：</b>${escapeHtml(receivedAt)}`

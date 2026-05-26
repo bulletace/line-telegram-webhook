@@ -2,12 +2,13 @@ const express = require("express");
 const {
   port,
   lineChannelSecret,
+  lineChannelAccessToken,
   telegramBotToken,
   telegramChatIds,
   getMissingEnv
 } = require("./config");
 const { classifyMessage } = require("./classifier");
-const { verifyLineSignature, getLineUserId } = require("./line");
+const { verifyLineSignature, getLineUserId, fetchLineUserProfile } = require("./line");
 const { buildTelegramMessage, sendTelegramMessage } = require("./telegram");
 
 const app = express();
@@ -66,10 +67,12 @@ app.post("/line/webhook", async (req, res) => {
         const category = classifyMessage(text);
         const chatIds = getNotificationChatIds(category);
         const userId = getLineUserId(event);
+        const userProfile = await fetchLineUserProfile(lineChannelAccessToken, userId);
         const receivedAt = new Date().toISOString();
         const message = buildTelegramMessage({
           category,
           userId,
+          userDisplayName: userProfile ? userProfile.displayName : null,
           text,
           receivedAt
         });

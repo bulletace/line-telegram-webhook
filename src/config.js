@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const baseRequiredEnv = [
   "LINE_CHANNEL_SECRET",
+  "LINE_CHANNEL_ACCESS_TOKEN",
   "TELEGRAM_BOT_TOKEN",
   "TELEGRAM_CHAT_ID_CHILDCARE",
   "TELEGRAM_CHAT_ID_LACTATION",
